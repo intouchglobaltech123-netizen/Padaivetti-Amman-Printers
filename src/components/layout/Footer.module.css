@@ -1,0 +1,224 @@
+.footer {
+  --wave: clamp(70px, 9vw, 120px);
+  position: relative;
+  background: linear-gradient(#051533, #051533) bottom / 100% calc(100% - var(--wave) + 2px) no-repeat, var(--bg-soft);
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+}
+
+/* visiting-card wave along the top edge */
+.wave {
+  display: block;
+  width: 100%;
+  height: var(--wave);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) minmax(0, 0.95fr) minmax(0, 1.45fr);
+  gap: 40px;
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: 48px;
+}
+
+.grid > .col:last-child {
+  min-width: 0;
+}
+
+.logoTile {
+  display: inline-flex;
+  height: 92px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.6);
+}
+
+.about {
+  max-width: 24rem;
+  margin-top: 22px;
+  line-height: 1.7;
+}
+
+.heading {
+  margin-bottom: 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.col ul {
+  display: grid;
+  gap: 11px;
+}
+
+.col a {
+  transition: color 0.25s var(--ease);
+}
+
+.col a:hover {
+  color: var(--white);
+}
+
+.contactList li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  line-height: 1.55;
+}
+
+.contactList svg {
+  margin-top: 3px;
+  color: var(--teal);
+}
+
+.email {
+  overflow-wrap: anywhere;
+  font-size: 14.5px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  padding-bottom: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gst {
+  letter-spacing: 0.04em;
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.25s var(--ease);
+}
+
+.toTop svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.toTop:hover {
+  color: var(--white);
+}
+
+.toTop:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .grid > .col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── Phones: compact footer (about 45% of the screen) ── */
+@media (max-width: 640px) {
+  .footer {
+    --wave: 48px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  .brandCol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logoTile {
+    height: 60px;
+    padding: 8px 12px;
+  }
+
+  .about,
+  .col:nth-child(3),
+  .heading {
+    display: none;
+  }
+
+  /* quick links as one wrapped row */
+  .col ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    font-size: 14px;
+  }
+
+  .grid > .col:last-child {
+    grid-column: auto;
+  }
+
+  .contactList {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px !important;
+    font-size: 13.5px;
+  }
+
+  .contactList li {
+    display: flex;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .contactList li:last-child {
+    display: none;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 14px;
+    padding-bottom: 16px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .toTop {
+    display: none;
+  }
+}

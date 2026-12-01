@@ -1,0 +1,22 @@
+.logo {
+  width: auto;
+  height: 100%;
+  overflow: visible;
+}
+
+.teal,
+.red {
+  transform-box: view-box;
+  transform-origin: 120px 66px;
+  transition: transform 0.7s var(--ease);
+}
+
+a:hover .teal,
+a:focus-visible .teal {
+  transform: rotate(-6deg);
+}
+
+a:hover .red,
+a:focus-visible .red {
+  transform: rotate(5deg);
+}
